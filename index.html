@@ -10,7 +10,104 @@
     /* Reset and base styles */
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; scroll-behavior: smooth; font-weight: 10; /* Thin font weight */}
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 20%, #1a1a24 0%, #0d0d12 100%);
+            min-height: 100vh;
+        }
 
+        /* Custom Range Input Styling with Orange Highlights */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+            width: 100%;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        /* Track */
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        input[type=range]::-moz-range-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Thumb */
+        input[type=range]::-webkit-slider-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(249, 115, 22, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background: #fb923c;
+        }
+
+        input[type=range]::-moz-range-thumb {
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #f97316;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 12px rgba(249, 115, 22, 0.8), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+
+        input[type=range]::-moz-range-thumb:hover {
+            transform: scale(1.15);
+            background: #fb923c;
+        }
+
+        /* Dynamic Progress Track Fill */
+        .slider-container {
+            position: relative;
+        }
+
+        /* Glassmorphism panel effect */
+        .glass-panel {
+            background: rgba(23, 23, 33, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* Toggle Checkbox Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #f97316;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #f97316;
+        }
     /* Navigation bar */
    .nav {
       position: fixed;
@@ -56,6 +153,7 @@
       padding: 40px 20px;
       color: #fff;
     }
+    #roi {background: radial-gradient(circle, rgb(37, 23, 56) 0%, #0b0411 100%)}
     #about { background-image: url("bg.gif"); background-size: cover; padding-left: 10%;}
     #skills {background: radial-gradient(circle, rgb(37, 23, 56) 0%, #0b0411 100%);
     
@@ -372,7 +470,7 @@
     <div class="nav" id="navbar">
       <img src="icon.png" style="width:50px">
     <a href="#">About</a>
-    <a href="#skills">Skills</a>
+    <a href="#roi">Believe</a>
     <a href="#projects">Projects</a>
   </div>
 
@@ -385,97 +483,201 @@
     <a href = "https://docs.google.com/forms/d/e/1FAIpQLSfw2ht7mYA1tTfO8bvPK6ZsXls2e9SGJhR071-VyEnXehKtWQ/viewform?usp=header"><button class="gradient-btn">Contact Me</button></a>
   </section>
 
+       <section id="roi">
+    <div class="w-full max-w-10xl mx-auto">
+        
+        <!-- Main Calculator Div (Modular Glassmorphism Component) -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-8 md:p-10 shadow-glass relative overflow-hidden">
+            
+            <!-- Ambient Decorative Glow Effects -->
+            <div class="absolute -top-24 -left-24 w-72 h-72 bg-brand-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-brand-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
-  <section id="skills">
-    <h2>Skill Set</h2>
-    <div class="marquee-container">
-  <div class="marquee">
-        <span>
-     <div class="glass-container">
-    <h6>Marketing Strategist</h6>
-  </div>
-  </span>
-   <span>   <div class="glass-container">
-    <h6>Automation Savvy</h6>
-  </div>
-  </span>
-   <span>
-     <div class="glass-container">
-    <h6>Data-Driven</h6>
-  </div>
-  </span>
-   <span>
-         <div class="glass-container">
-    <h6>Active and Proactive</h6>
-  </div>
-  </span>
-    <span>
-     <div class="glass-container">
-    <h6>Marketing Strategist</h6>
-  </div>
-  </span>
-   <span>   <div class="glass-container">
-    <h6>Automation Savvy</h6>
-  </div>
-  </span>
-   <span>
-     <div class="glass-container">
-    <h6>Data-Driven</h6>
-  </div>
-  </span>
-   <span>
-         <div class="glass-container">
-    <h6>Active and Proactive</h6>
-  </div>
-  </span>
-  </div>
-</div>
-<br>
-<div class="marquee-container">
-  <div class="marquee2">
-    <span>
-     <div class="glass-container">
-    <h6>Updated Researcher</h6>
-  </div>
-  </span>
-  <span>
-     <div class="glass-container">
-    <h6>Responsible and Responsive</h6>
-  </div>
-  </span>
-  <span>
-     <div class="glass-container">
-    <h6>Knowledgeable in AI tools</h6>
-  </div>
-  </span>
-  <span>
-     <div class="glass-container">
-    <h6>Keen Strategist</h6>
-  </div>
-</span>  
-<span>
-     <div class="glass-container">
-    <h6>Updated Researcher</h6>
-  </div>
-  </span>
-  <span>
-     <div class="glass-container">
-    <h6>Responsible and Responsive</h6>
-  </div>
-  </span>
-  <span>
-     <div class="glass-container">
-    <h6>Knowledgeable in AI tools</h6>
-  </div>
-  </span>
-  <span>
-     <div class="glass-container">
-    <h6>Keen Strategist</h6>
-  </div>
-</span>  
-</div>
-</div>
-  </section>
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/10 relative z-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 text-brand-400 text-xs font-semibold tracking-wide uppercase mb-2">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        ROI Estimator
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Don't believe you can save up? Try this.</h2>
+                    <p class="text-slate-400 text-sm mt-1">Estimate how much time & money your company saves through process automation.</p>
+                </div>
+                
+                <!-- Quick Info Badge -->
+                <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl p-3 self-start md:self-auto">
+                    <div class="p-2.5 rounded-xl bg-brand-500/20 text-brand-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400 font-medium">Currency</div>
+                        <div class="text-sm font-bold text-white">Philippine Peso (PHP ₱)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 relative z-10">
+                
+                <!-- Slider 1: Employees -->
+                <div class="glass-card p-5 rounded-2xl flex flex-col justify-between transition-all hover:border-brand-500/30">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2">
+                                <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                Employees
+                            </label>
+                            
+                            <!-- Toggle Custom Input -->
+                            <div class="flex items-center gap-2">
+                                <span class="text-[11px] text-slate-400 font-medium">Custom</span>
+                                <label for="customEmpToggle" class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="customEmpToggle" class="sr-only peer">
+                                    <div class="w-8 h-4 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-brand-500"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Employee Count Display / Input Box -->
+                        <div class="flex items-center justify-between my-4 h-12">
+                            <div id="sliderEmpDisplayContainer" class="w-full">
+                                <span id="empCountVal" class="text-3xl font-black text-brand-400 tracking-tight">25</span>
+                                <span class="text-xs text-slate-400 font-medium ml-1">staff members</span>
+                            </div>
+                            
+                            <!-- Custom Number Input (Hidden by default) -->
+                            <div id="customEmpInputContainer" class="hidden w-full">
+                                <div class="relative">
+                                    <input type="number" id="customEmpInput" min="1" max="10000" value="25"
+                                        class="w-full bg-black/40 border border-brand-500/50 rounded-xl px-3 py-2 text-xl font-bold text-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 text-left">
+                                    <span class="absolute right-3 top-2.5 text-xs text-slate-400">staff</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slider Control -->
+                    <div class="mt-2" id="empSliderGroup">
+                        <input type="range" id="empSlider" min="1" max="100" value="25" step="1">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-medium mt-2">
+                            <span>1</span>
+                            <span>50</span>
+                            <span>100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider 2: Average Salary -->
+                <div class="glass-card p-5 rounded-2xl flex flex-col justify-between transition-all hover:border-brand-500/30">
+                    <div>
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            Average Salary
+                        </label>
+
+                        <div class="flex items-baseline my-4 h-12">
+                            <span id="salaryVal" class="text-3xl font-black text-brand-400 tracking-tight">₱25,000</span>
+                            <span class="text-xs text-slate-400 font-medium ml-1.5">/ mo / person</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <input type="range" id="salarySlider" min="15000" max="50000" value="25000" step="500">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-medium mt-2">
+                            <span>₱15,000</span>
+                            <span>₱32,500</span>
+                            <span>₱50,000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider 3: Automation Percentage -->
+                <div class="glass-card p-5 rounded-2xl flex flex-col justify-between transition-all hover:border-brand-500/30">
+                    <div>
+                        <label class="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-2 mb-2">
+                            <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                            Automation Level
+                        </label>
+
+                        <div class="flex items-baseline my-4 h-12">
+                            <span id="automationVal" class="text-3xl font-black text-brand-400 tracking-tight">30%</span>
+                            <span class="text-xs text-slate-400 font-medium ml-1.5">tasks automated</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <input type="range" id="automationSlider" min="10" max="100" value="30" step="5">
+                        <div class="flex justify-between text-[10px] text-slate-500 font-medium mt-2">
+                            <span>10%</span>
+                            <span>50%</span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Calculation Output Section -->
+            <div class="relative z-10 bg-gradient-to-br from-brand-600/20 via-brand-500/10 to-transparent rounded-2xl p-6 sm:p-8 border border-brand-500/30 shadow-orange-glow">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    
+                    <!-- Main Savings Banner -->
+                    <div class="lg:col-span-7 space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-block w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                            <span class="text-xs font-bold text-brand-400 uppercase tracking-widest">Estimated Monthly Savings</span>
+                        </div>
+                        <div class="flex items-baseline flex-wrap gap-x-2">
+                            <span id="monthlySavingsDisplay" class="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight drop-shadow-md">
+                                ₱187,500
+                            </span>
+                            <span class="text-slate-400 font-medium text-sm sm:text-base">/ month</span>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            Based on reducing repetitive manual workload by <span id="summaryPct" class="text-slate-200 font-semibold">30%</span> across <span id="summaryEmp" class="text-slate-200 font-semibold">25</span> employees.
+                        </p>
+                    </div>
+
+                    <!-- Side Insights Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                        
+                        <!-- Annual Savings Card -->
+                        <div class="glass-card p-3.5 rounded-xl flex items-center justify-between border-l-4 border-l-brand-500">
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Annual Value Generated</div>
+                                <div id="annualSavingsDisplay" class="text-xl font-extrabold text-white">₱2,250,000</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-white/5 text-brand-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                            </div>
+                        </div>
+
+                        <!-- Hours Saved Card -->
+                        <div class="glass-card p-3.5 rounded-xl flex items-center justify-between border-l-4 border-l-brand-400">
+                            <div>
+                                <div class="text-[11px] text-slate-400 font-medium uppercase tracking-wider">Hours Reclaimed</div>
+                                <div id="hoursSavedDisplay" class="text-xl font-extrabold text-white">1,200 hrs / mo</div>
+                            </div>
+                            <div class="p-2 rounded-lg bg-white/5 text-brand-400">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Formula / Note -->
+            <div class="mt-6 text-center text-xs text-slate-500 flex items-center justify-center gap-2 flex-wrap">
+                <span>Formula:</span>
+                <code class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 font-mono text-[11px]">
+                    Employees × Salary × Automation % = Monthly ROI
+                </code>
+            </div>
+
+        </div>
+    </div>
+</section>
  <section id="history">
   <br>
     <h2>Professional History</h2>
@@ -604,5 +806,183 @@ window.addEventListener('resize', () => {
     document.body.style.height = wrapper.scrollHeight + 'px';
 });
 </script>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation ROI & Savings Calculator</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    },
+                    boxShadow: {
+                        'orange-glow': '0 0 25px -5px rgba(249, 115, 22, 0.4)',
+                        'orange-glow-lg': '0 0 40px -5px rgba(249, 115, 22, 0.6)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Embeddable Container Wrapper -->
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // DOM Elements
+            const empSlider = document.getElementById('empSlider');
+            const empCountVal = document.getElementById('empCountVal');
+            const customEmpToggle = document.getElementById('customEmpToggle');
+            const customEmpInput = document.getElementById('customEmpInput');
+            const sliderEmpDisplayContainer = document.getElementById('sliderEmpDisplayContainer');
+            const customEmpInputContainer = document.getElementById('customEmpInputContainer');
+            const empSliderGroup = document.getElementById('empSliderGroup');
+
+            const salarySlider = document.getElementById('salarySlider');
+            const salaryVal = document.getElementById('salaryVal');
+
+            const automationSlider = document.getElementById('automationSlider');
+            const automationVal = document.getElementById('automationVal');
+
+            const monthlySavingsDisplay = document.getElementById('monthlySavingsDisplay');
+            const annualSavingsDisplay = document.getElementById('annualSavingsDisplay');
+            const hoursSavedDisplay = document.getElementById('hoursSavedDisplay');
+            
+            const summaryPct = document.getElementById('summaryPct');
+            const summaryEmp = document.getElementById('summaryEmp');
+
+            // Format Peso helper
+            const formatPeso = (amount) => {
+                return '₱' + Math.round(amount).toLocaleString('en-PH');
+            };
+
+            // Current calculation variables
+            let currentEmpCount = parseInt(empSlider.value, 10);
+            let currentSalary = parseInt(salarySlider.value, 10);
+            let currentAutomation = parseInt(automationSlider.value, 10);
+
+            // Previous values for counter animation
+            let animatedMonthly = 0;
+
+            // Update & Recalculate Savings
+            function calculateSavings() {
+                // Formula: Monthly Saved = Employees x Average Salary x (Percentage / 100)
+                const monthlySaved = currentEmpCount * currentSalary * (currentAutomation / 100);
+                const annualSaved = monthlySaved * 12;
+                
+                // Estimate Hours Saved (assuming average 160 hours / month per employee)
+                const totalHours = currentEmpCount * 160;
+                const hoursSaved = Math.round(totalHours * (currentAutomation / 100));
+
+                // Update text displays
+                summaryPct.textContent = `${currentAutomation}%`;
+                summaryEmp.textContent = currentEmpCount.toLocaleString('en-PH');
+
+                // Animated counter for main monthly savings
+                animateNumber(animatedMonthly, monthlySaved, 400, (val) => {
+                    monthlySavingsDisplay.textContent = formatPeso(val);
+                });
+                animatedMonthly = monthlySaved;
+
+                annualSavingsDisplay.textContent = formatPeso(annualSaved);
+                hoursSavedDisplay.textContent = `${hoursSaved.toLocaleString('en-PH')} hrs / mo`;
+            }
+
+            // Smooth Number Animation Helper
+            function animateNumber(start, end, duration, callback) {
+                if (start === end) {
+                    callback(end);
+                    return;
+                }
+                const startTime = performance.now();
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    // Ease out quadratic
+                    const easeProgress = 1 - (1 - progress) * (1 - progress);
+                    const currentVal = start + (end - start) * easeProgress;
+                    callback(currentVal);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        callback(end);
+                    }
+                }
+                requestAnimationFrame(update);
+            }
+
+            // Event Listeners for Slider Inputs
+            empSlider.addEventListener('input', (e) => {
+                currentEmpCount = parseInt(e.target.value, 10) || 1;
+                empCountVal.textContent = currentEmpCount;
+                customEmpInput.value = currentEmpCount;
+                calculateSavings();
+            });
+
+            customEmpInput.addEventListener('input', (e) => {
+                let val = parseInt(e.target.value, 10);
+                if (isNaN(val) || val < 1) val = 1;
+                currentEmpCount = val;
+                empCountVal.textContent = currentEmpCount;
+                if (val <= 100) {
+                    empSlider.value = val;
+                }
+                calculateSavings();
+            });
+
+            // Toggle Custom Number Input vs Slider
+            customEmpToggle.addEventListener('change', (e) => {
+                const isCustom = e.target.checked;
+                if (isCustom) {
+                    sliderEmpDisplayContainer.classList.add('hidden');
+                    customEmpInputContainer.classList.remove('hidden');
+                    empSliderGroup.classList.add('opacity-40', 'pointer-events-none');
+                    customEmpInput.focus();
+                } else {
+                    sliderEmpDisplayContainer.classList.remove('hidden');
+                    customEmpInputContainer.classList.add('hidden');
+                    empSliderGroup.classList.remove('opacity-40', 'pointer-events-none');
+                    // Sync back slider if value was over 100
+                    if (currentEmpCount > 100) {
+                        currentEmpCount = 100;
+                        empSlider.value = 100;
+                        empCountVal.textContent = '100';
+                        customEmpInput.value = 100;
+                        calculateSavings();
+                    }
+                }
+            });
+
+            salarySlider.addEventListener('input', (e) => {
+                currentSalary = parseInt(e.target.value, 10);
+                salaryVal.textContent = formatPeso(currentSalary);
+                calculateSavings();
+            });
+
+            automationSlider.addEventListener('input', (e) => {
+                currentAutomation = parseInt(e.target.value, 10);
+                automationVal.textContent = `${currentAutomation}%`;
+                calculateSavings();
+            });
+
+            // Initial calculation on load
+            calculateSavings();
+        });
+    </script>
 </body>
 </html>
