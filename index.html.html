@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leslie Emmanuel A. Reyes | Developer, Automation & Marketing Artist</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================
+       n8n-Inspired Palette & Glassmorphism Core
+       ========================================= */
+    :root {
+      --bg-deep: #07070b;
+      --n8n-orange: #ff6d5a;
+      --n8n-coral: #f05a65;
+      --n8n-magenta: #ea4b71;
+      --n8n-violet: #9d4edd;
+      --n8n-purple: #7b2cbf;
+      --glass-bg: rgba(255, 255, 255, 0.045);
+      --glass-bg-hover: rgba(255, 255, 255, 0.075);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-hover: rgba(255, 109, 90, 0.45);
+      --text-primary: #f8f7fc;
+      --text-muted: #b6b3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-deep);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+    }
+
+    /* Ambient Glowing Gradient Orbs Background */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 109, 90, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 24%, rgba(157, 78, 221, 0.18), transparent 40%),
+        radial-gradient(circle at 52% 82%, rgba(234, 75, 113, 0.12), transparent 42%),
+        linear-gradient(180deg, #060609 0%, #0b0712 48%, #07070c 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.55;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, #ff6d5a 0%, #ea4b71 58%, transparent 100%);
+      animation: floatOrbOne 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: 14%;
+      right: -12%;
+      background: radial-gradient(circle, #9d4edd 0%, #7b2cbf 55%, transparent 100%);
+      animation: floatOrbTwo 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 38vw;
+      height: 38vw;
+      max-width: 500px;
+      max-height: 500px;
+      bottom: -10%;
+      left: 28%;
+      background: radial-gradient(circle, #ea4b71 0%, #7b2cbf 50%, #ff6d5a 100%);
+      opacity: 0.35;
+      animation: floatOrbThree 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrbOne {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 50px) scale(1.12); }
+    }
+
+    @keyframes floatOrbTwo {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-70px, 45px) scale(1.08); }
+    }
+
+    @keyframes floatOrbThree {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -55px) scale(1.15); }
+    }
+
+    /* Subtle grid overlay for technical depth */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 10%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 10%, transparent 80%);
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: linear-gradient(120deg, #ff6d5a 0%, #ea4b71 42%, #b565f7 76%, #9d4edd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Glassmorphism Surface */
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.025) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background 0.35s ease;
+    }
+
+    .glass-card-interactive:hover {
+      transform: translateY(-6px);
+      border-color: var(--glass-border-hover);
+      box-shadow:
+        0 26px 56px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(255, 109, 90, 0.14),
+        0 0 42px rgba(157, 78, 221, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.035) 100%);
+    }
+
+    /* Sticky Glass Nav */
+    .glass-nav {
+      background: rgba(10, 9, 16, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Animated Primary Button */
+    .btn-gradient {
+      position: relative;
+      background: linear-gradient(110deg, #ff6d5a 0%, #ea4b71 48%, #7b2cbf 100%);
+      background-size: 200% auto;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 28px rgba(234, 75, 113, 0.28);
+      transition: background-position 0.45s ease, transform 0.25s ease, box-shadow 0.35s ease;
+    }
+
+    .btn-gradient:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(157, 78, 221, 0.38);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f8f7fc;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-glass:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 109, 90, 0.55);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    /* Tech Pill */
+    .tech-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ebe9f6;
+      transition: all 0.25s ease;
+    }
+
+    .tech-pill:hover {
+      border-color: rgba(255, 109, 90, 0.6);
+      background: linear-gradient(120deg, rgba(255, 109, 90, 0.18), rgba(157, 78, 221, 0.2));
+      transform: translateY(-2px);
+    }
+
+    /* Blank Automation Embed Container */
+    .automation-blank-slot {
+      min-height: 280px;
+      width: 100%;
+      border-radius: 1.5rem;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.03), rgba(123, 44, 191, 0.05));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px dashed rgba(255, 109, 90, 0.35);
+      box-shadow:
+        inset 0 0 40px rgba(0, 0, 0, 0.35),
+        0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Custom n8n Gradient Range Sliders */
+    input[type="range"].roi-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].roi-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #ff6d5a, #ea4b71, #9d4edd);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 18px rgba(255, 109, 90, 0.65);
+      cursor: grab;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="range"].roi-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+      box-shadow: 0 0 24px rgba(157, 78, 221, 0.85);
+    }
+
+    input[type="range"].roi-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.06);
+    }
+
+    input[type="range"].roi-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #ff6d5a, #ea4b71, #9d4edd);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 18px rgba(255, 109, 90, 0.65);
+      cursor: grab;
+      transition: transform 0.2s ease;
+    }
+
+    /* Element-by-element Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .delay-1 { transition-delay: 80ms; }
+    .delay-2 { transition-delay: 160ms; }
+    .delay-3 { transition-delay: 240ms; }
+    .delay-4 { transition-delay: 320ms; }
+
+    /* Filter Tab Active State */
+    .filter-tab.active {
+      background: linear-gradient(115deg, rgba(255, 109, 90, 0.92), rgba(234, 75, 113, 0.9), rgba(123, 44, 191, 0.92));
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 22px rgba(234, 75, 113, 0.28);
+    }
+
+    /* Active Nav Link */
+    .nav-link.active {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 109, 90, 0.45);
+    }
+
+    /* Poster artwork subtle shine on hover */
+    .poster-frame {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poster-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
+      transform: translateX(-110%);
+      transition: transform 0.75s ease;
+      pointer-events: none;
+    }
+
+    .glass-card-interactive:hover .poster-frame::after {
+      transform: translateX(110%);
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translate(-50%, 24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-[#ff6d5a]/30 selection:text-white">
+
+  <!-- Ambient n8n Gradient Orbs Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4">
+    <nav class="glass-nav mx-auto max-w-5xl rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-bold text-sm text-white shadow-lg"
+              style="background: linear-gradient(135deg, #ff6d5a, #ea4b71, #7b2cbf);">
+          LR
+        </span>
+        <span class="hidden sm:inline font-display font-semibold tracking-tight text-white group-hover:text-[#ff9c8e] transition-colors">
+          Leslie Reyes
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-1.5">
+        <a href="#home" class="nav-link active px-3.5 py-2 rounded-xl text-sm font-medium text-[#d4d1e2] border border-transparent hover:text-white hover:bg-white/5 transition-all">
+          Home / About
+        </a>
+        <a href="#automation" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-[#d4d1e2] border border-transparent hover:text-white hover:bg-white/5 transition-all">
+          Automation
+        </a>
+        <a href="#marketing-art" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-[#d4d1e2] border border-transparent hover:text-white hover:bg-white/5 transition-all">
+          Marketing Art
+        </a>
+        <a href="#contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-[#d4d1e2] border border-transparent hover:text-white hover:bg-white/5 transition-all">
+          Contact
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a href="#contact" class="btn-gradient hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold">
+          Let's Talk
+        </a>
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden btn-glass p-2.5 rounded-xl">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden glass-nav mx-auto max-w-5xl mt-2 rounded-2xl p-3 flex flex-col gap-1">
+      <a href="#home" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-[#ebe9f6] hover:bg-white/10">Home / About</a>
+      <a href="#automation" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-[#ebe9f6] hover:bg-white/10">Automation</a>
+      <a href="#marketing-art" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-[#ebe9f6] hover:bg-white/10">Marketing Art</a>
+      <a href="#contact" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-[#ebe9f6] hover:bg-white/10">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 space-y-28 sm:space-y-36">
+
+    <!-- =====================================
+         SECTION 1: HOME / ABOUT & APPS
+         ===================================== -->
+    <section id="home" class="scroll-mt-28">
+      <!-- Hero Area -->
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase border border-[#ff6d5a]/35 bg-[#ff6d5a]/10 text-[#ffb0a5]">
+            <span class="w-2 h-2 rounded-full bg-[#ff6d5a] animate-pulse"></span>
+            Available for Software, Automation & Campaign Work
+          </div>
+
+          <div class="reveal delay-1 space-y-2">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+              Hi, I’m <span class="gradient-text">Leslie Emmanuel A. Reyes</span>
+            </h1>
+            <p class="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#ffd2c8]">
+              “Dream it! Believe it!”
+            </p>
+          </div>
+
+          <p class="reveal delay-2 text-base sm:text-lg text-[#c7c4d9] leading-relaxed max-w-2xl">
+            Software Developer, HRIS Product Engineer & Digital Marketer based in the Philippines.
+            I build full-stack web applications, architect AI & CRM workflow automations
+            with <span class="text-[#ff9b8f] font-medium">n8n</span>, <span class="text-[#d69eff] font-medium">GoHighLevel</span>, and OpenAI,
+            and craft high-converting visual campaigns for brands like <strong class="text-white">HRWeb.ph</strong> and <strong class="text-white">SertSolar</strong>.
+          </p>
+
+          <div class="reveal delay-3 flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#automation" class="btn-gradient inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold">
+              Calculate ROI Savings
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#marketing-art" class="btn-glass inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold">
+              Explore Marketing Art
+            </a>
+          </div>
+
+          <!-- Core Tech Stack Pills -->
+          <div class="reveal delay-4 pt-2 space-y-2.5">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#b6b3c7]">Core Tech Stack</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">HTML</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">CSS</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">JS</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">PHP</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">SQL</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Supabase</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">Vercel</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">n8n</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">GoHighLevel</span>
+              <span class="tech-pill px-3 py-1 rounded-full text-xs font-medium">OpenAI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicated 1-Picture Portrait Frame ("Picture of Me") -->
+        <div class="lg:col-span-5 reveal delay-2">
+          <div class="relative max-w-sm mx-auto">
+            <!-- Orange-Purple Gradient Glow behind frame -->
+            <div class="absolute -inset-2 rounded-[2rem] opacity-55 blur-2xl pointer-events-none"
+                 style="background: linear-gradient(135deg, #ff6d5a, #ea4b71, #7b2cbf);"></div>
+
+            <div class="relative glass-card glass-card-interactive rounded-[2rem] p-4 sm:p-5 space-y-4">
+              <!-- Portrait Image Frame -->
+              <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-white/15 bg-black/40 group">
+                <!-- Replace the src below with your actual photo URL (e.g., src="my-photo.jpg") -->
+                <img
+                  id="profilePhoto"
+                  src="img/me.jpeg"
+                  alt="Portrait of Leslie Emmanuel A. Reyes"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/151022/ff9b8f?text=Leslie+Reyes';"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <!-- Subtle gradient bottom overlay -->
+                <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none"></div>
+
+                <!-- Optional quick photo preview button -->
+                <label for="photoUploadInput"
+                       class="absolute top-3 right-3 btn-glass px-3 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer opacity-90 hover:opacity-100 inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 text-[#ff9687]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                  </svg>
+                  Preview Photo
+                </label>
+                <input id="photoUploadInput" type="file" accept="image/*" class="hidden" />
+
+                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                  <div>
+                    <p class="font-display text-sm font-bold text-white">Leslie Emmanuel A. Reyes</p>
+                    <p class="text-[11px] text-[#ff9b8f] font-medium">Cavite / Metro Manila, PH</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 backdrop-blur border border-white/15 text-[10px] font-semibold text-white">
+                    LR
+                  </span>
+                </div>
+              </div>
+
+              <!-- Quick Stats Strip -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] py-2.5 px-2">
+                  <div class="font-display text-base font-bold gradient-text">Chatbots</div>
+                  <div class="text-[10px] text-[#b6b3c7]"> and Leads</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] py-2.5 px-2">
+                  <div class="font-display text-base font-bold gradient-text">Automation</div>
+                  <div class="text-[10px] text-[#b6b3c7]">Engineer</div>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/[0.08] py-2.5 px-2">
+                  <div class="font-display text-base font-bold gradient-text">n8n AI</div>
+                  <div class="text-[10px] text-[#b6b3c7]">Workflows</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Programmed Applications Highlight Grid -->
+      <div class="mt-20 space-y-6">
+        <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#ff8e7e]">Programmed Applications</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Featured Engineering & HRIS Builds</h2>
+          </div>
+          <p class="text-sm text-[#b6b3c7] max-w-md">
+            Production-ready web apps, calculators, and AI-assisted business systems engineered for speed and clarity.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- App 1 -->
+          <article class="reveal delay-1 glass-card glass-card-interactive rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ff6d5a]/15 text-[#ff9f92] border border-[#ff6d5a]/30">
+                  AI & HRIS
+                </span>
+                <span class="text-xs text-[#9e9ab2]">HR Tech</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">HRIS AI Pre-Screening & Exam Grading Pipeline</h3>
+              <p class="text-sm text-[#c2bfd4] leading-relaxed">
+                Automated candidate pre-screening and exam grading pipeline using AI to evaluate submissions, score results, and streamline HR shortlisting.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">GoHighLevel</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">OpenAI</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">Webhooks</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">SQL</span>
+            </div>
+          </article>
+
+          <!-- App 2 -->
+          <article class="reveal delay-2 glass-card glass-card-interactive rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ea4b71]/15 text-[#ff8ea8] border border-[#ea4b71]/30">
+                  Automation & Analytics
+                </span>
+                <span class="text-xs text-[#9e9ab2]">Solar Campaigns</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Solar Lead Automation & Analytics</h3>
+              <p class="text-sm text-[#c2bfd4] leading-relaxed">
+                End-to-end lead capture, automated CRM routing, and campaign performance tracking designed to convert high-volume social ad inquiries faster.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">GoHighLevel</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">n8n</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">Analytics</span>
+            </div>
+          </article>
+
+          <!-- App 3 -->
+          <article class="reveal delay-3 glass-card glass-card-interactive rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#9d4edd]/15 text-[#d7a4ff] border border-[#9d4edd]/30">
+                  Full-Stack App
+                </span>
+                <span class="text-xs text-[#9e9ab2]">Supabase + Vercel</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Journal & Mood Tracker Web App</h3>
+              <p class="text-sm text-[#c2bfd4] leading-relaxed">
+                Cloud-backed personal journaling platform with daily mood tagging, clean entry management, persistent authentication, and fast serverless deployment.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">HTML/JS</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">Supabase</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">SQL</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">Vercel</span>
+            </div>
+          </article>
+
+          <!-- App 4 -->
+          <article class="reveal delay-4 glass-card glass-card-interactive rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#7b2cbf]/25 text-[#d9b3ff] border border-[#9d4edd]/35">
+                  Full-Stack App
+                </span>
+                <span class="text-xs text-[#9e9ab2]">Supabase + Vercel</span>
+              </div>
+              <h3 class="text-xl font-bold text-white">Enreach: Pray 4 the World</h3>
+              <p class="text-sm text-[#c2bfd4] leading-relaxed">
+                Live prayer count from all of the world with prayer cause tagging and live statistics.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">PHP</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">SQL</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">JavaScript</span>
+              <span class="tech-pill px-2.5 py-1 rounded-lg text-[11px]">HRIS</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 2: AUTOMATION (ROI CALCULATOR)
+         ===================================== -->
+    <section id="automation" class="scroll-mt-28 space-y-8">
+      <div class="reveal max-w-3xl space-y-2">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#d799ff]">Automation ROI Calculator</p>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight">
+          Don't believe you can save up with automation? <span class="gradient-text">Give the numbers and I'll give the ROI savings!</span>
+        </h2>
+        <p class="text-sm text-[#b6b3c7]">
+          Slide the controls below to instantly estimate how much time and payroll cost your business can save with n8n & AI workflow automation.
+        </p>
+      </div>
+
+      <div class="reveal delay-1 glass-card rounded-3xl p-6 sm:p-8 lg:p-10 grid lg:grid-cols-12 gap-8 items-center">
+        <!-- Sliders Column -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Slider 1: Number of Employees -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="employeesSlider" class="text-sm font-semibold text-white">Number of Employees</label>
+              <span id="employeesValue" class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 font-display text-sm font-bold text-[#ff9f92]">
+                15
+              </span>
+            </div>
+            <input id="employeesSlider" type="range" min="15" max="500" step="1" value="15" class="roi-slider" />
+            <div class="flex justify-between text-[11px] text-[#9e9ab2]">
+              <span>15</span>
+              <span>250</span>
+              <span>500</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Employee Average Salary -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="salarySlider" class="text-sm font-semibold text-white">Employee Average Salary (Monthly)</label>
+              <span id="salaryValue" class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 font-display text-sm font-bold text-[#ff94ae]">
+                ₱15,000
+              </span>
+            </div>
+            <input id="salarySlider" type="range" min="15000" max="150000" step="1000" value="15000" class="roi-slider" />
+            <div class="flex justify-between text-[11px] text-[#9e9ab2]">
+              <span>₱15,000</span>
+              <span>₱80,000</span>
+              <span>₱150,000</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Automated Processes Percentage -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="percentSlider" class="text-sm font-semibold text-white">Automated Processes Percentage</label>
+              <span id="percentValue" class="px-3 py-1 rounded-xl bg-white/10 border border-white/15 font-display text-sm font-bold text-[#d9a7ff]">
+                5%
+              </span>
+            </div>
+            <input id="percentSlider" type="range" min="5" max="90" step="1" value="5" class="roi-slider" />
+            <div class="flex justify-between text-[11px] text-[#9e9ab2]">
+              <span>5%</span>
+              <span>45%</span>
+              <span>90%</span>
+            </div>
+          </div>
+
+          <!-- Formula Breakdown -->
+          <div class="rounded-2xl bg-black/35 border border-white/10 px-4 py-3 text-xs text-[#c7c4d9] flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium text-[#b6b3c7]">Live Formula:</span>
+            <span id="formulaDisplay" class="font-display font-semibold text-white">
+              15 × ₱15,000 × 5%
+            </span>
+          </div>
+        </div>
+
+        <!-- Results Column -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="rounded-3xl p-6 border border-[#ff6d5a]/30 relative overflow-hidden"
+               style="background: linear-gradient(145deg, rgba(255,109,90,0.12) 0%, rgba(234,75,113,0.1) 45%, rgba(123,44,191,0.18) 100%);">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#ffb0a5]">Monthly ROI Savings</p>
+            <div id="monthlySavings" class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 tracking-tight">
+              ₱11,250
+            </div>
+
+            <div class="h-px bg-white/15 my-5"></div>
+
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#d9b3ff]">Annual ROI Savings (×12)</p>
+            <div id="annualSavings" class="font-display text-2xl sm:text-3xl font-bold gradient-text mt-1.5 tracking-tight">
+              ₱135,000
+            </div>
+
+            <!-- Visual Progress / Efficiency Bar -->
+            <div class="mt-6 space-y-2">
+              <div class="flex items-center justify-between text-[11px] text-[#d4d1e2]">
+                <span>Automation Share of Payroll</span>
+                <span id="barPercentLabel" class="font-semibold text-white">5%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-black/45 overflow-hidden border border-white/10">
+                <div id="roiProgressBar" class="h-full rounded-full transition-all duration-300 ease-out"
+                     style="width: 5%; background: linear-gradient(90deg, #ff6d5a, #ea4b71, #9d4edd);"></div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-gradient w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold">
+            Automate These Workflows With Me
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 3: MARKETING ART GALLERY
+         ===================================== -->
+    <section id="marketing-art" class="scroll-mt-28 space-y-8">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#ff8e7e]">Visual Campaigns & Design</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Marketing Art</h2>
+          <p class="text-sm text-[#b6b3c7] mt-1 max-w-xl">
+            Selected social campaigns, ad creatives, and brand posters designed to drive engagement and leads. Click any card to preview.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter marketing art">
+          <button class="filter-tab active px-4 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-[#e2dff0] transition-all" data-filter="all">
+            All
+          </button>
+          <button class="filter-tab px-4 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-[#e2dff0] transition-all hover:bg-white/10" data-filter="social">
+            Social Campaigns
+          </button>
+          <button class="filter-tab px-4 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-[#e2dff0] transition-all hover:bg-white/10" data-filter="solar-tech">
+            Solar & Tech
+          </button>
+          <button class="filter-tab px-4 py-2 rounded-xl text-xs font-semibold border border-white/10 bg-white/5 text-[#e2dff0] transition-all hover:bg-white/10" data-filter="branding">
+            Branding
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: Solar Myth Mondays -->
+        <article class="gallery-item reveal delay-1 glass-card glass-card-interactive rounded-3xl overflow-hidden cursor-pointer flex flex-col"
+                 data-category="solar-tech"
+                 data-title="Solar Myth Mondays — Video & Tagalog Social Series"
+                 data-brand="SertSolar"
+                 data-desc="An educational Tagalog video and social campaign debunking common solar power myths for Philippine homeowners, built with bold contrast typography and energetic motion cues.">
+          <div class="poster-frame aspect-[4/3] p-5 flex flex-col justify-between relative"
+               style="background-image: url('img/smm.png'); background-size: cover;">
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-[#ffd2c8]">SertSolar</span>
+              <span class="text-[11px] font-semibold text-white/80">Video Series</span>
+            </div>
+            <div class="relative z-10">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#ffd4c7] font-semibold">Myth vs. Fact</p>
+              <h4 class="font-display text-2xl font-bold text-white leading-tight mt-1">Solar Myth<br/>Mondays</h4>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Solar Myth Mondays</h3>
+              <p class="text-xs text-[#b6b3c7] mt-1">Tagalog social campaign & short-form video series.</p>
+            </div>
+            <span class="text-[11px] font-semibold text-[#ff9687] inline-flex items-center gap-1 mt-2">
+              Preview Campaign →
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 2: Super El Niño Grid Solutions -->
+        <article class="gallery-item reveal delay-2 glass-card glass-card-interactive rounded-3xl overflow-hidden cursor-pointer flex flex-col"
+                 data-category="solar-tech"
+                 data-title="Super El Niño Grid Solutions — Lead-Gen Ad Series"
+                 data-brand="SertSolar • 1000+ Leads Generated"
+                 data-desc="High-urgency social advertising campaign addressing summer heatwaves and power interruptions in the Philippines. Generated 1000+ qualified leads through targeted creative hooks.">
+          <div class="poster-frame aspect-[4/3] p-5 flex flex-col justify-between relative"
+               style="background-image: url('img/elnino.jpg'); background-size: cover;">
+            <svg class="absolute -right-2 bottom-2 w-28 h-28 opacity-20" viewBox="0 0 100 100" fill="none">
+              <path d="M56 10L22 54h26l-6 36 36-46H52l4-34z" fill="#fff"/>
+            </svg>
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-[#f0c7ff]">SertSolar</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#ff6d5a]/90 text-[10px] font-bold text-white">1000+ Leads</span>
+            </div>
+            <div class="relative z-10">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#ffd4c7] font-semibold">Grid Resilience</p>
+              <h4 class="font-display text-2xl font-bold text-white leading-tight mt-1">Super El Niño<br/>Solutions</h4>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Super El Niño Grid Solutions</h3>
+              <p class="text-xs text-[#b6b3c7] mt-1">Performance ad series generating 1000+ qualified leads.</p>
+            </div>
+            <span class="text-[11px] font-semibold text-[#ff9687] inline-flex items-center gap-1 mt-2">
+              Preview Campaign →
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 3: Automated HR & Compliance -->
+        <article class="gallery-item reveal delay-3 glass-card glass-card-interactive rounded-3xl overflow-hidden cursor-pointer flex flex-col"
+                 data-category="social"
+                 data-title="Automated HR & Compliance — Social Carousel"
+                 data-brand="HRWeb.ph"
+                 data-desc="B2B educational carousel breaking down payroll accuracy, government compliance automation, and employee self-service benefits into crisp, scannable slides.">
+          <div class="poster-frame aspect-[4/3] p-5 flex flex-col justify-between relative"
+               style="background-image: url('img/automated.png'); background-size: cover;">
+            <svg class="absolute right-4 bottom-4 w-24 h-24 opacity-20" viewBox="0 0 100 100" fill="none">
+              <rect x="14" y="18" width="52" height="64" rx="8" stroke="#fff" stroke-width="3"/>
+              <rect x="34" y="10" width="52" height="64" rx="8" fill="rgba(255,255,255,0.12)" stroke="#ff6d5a" stroke-width="3"/>
+              <line x1="44" y1="30" x2="74" y2="30" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <line x1="44" y1="42" x2="68" y2="42" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-[#d9b3ff]">HRWeb.ph</span>
+              <span class="text-[11px] font-semibold text-white/80">Carousel</span>
+            </div>
+            <div class="relative z-10">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#ffb8ae] font-semibold">B2B SaaS Series</p>
+              <h4 class="font-display text-2xl font-bold text-white leading-tight mt-1">Automated HR<br/>& Compliance</h4>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Automated HR & Compliance</h3>
+              <p class="text-xs text-[#b6b3c7] mt-1">Multi-slide social carousel for Philippine HR teams.</p>
+            </div>
+            <span class="text-[11px] font-semibold text-[#ff9687] inline-flex items-center gap-1 mt-2">
+              Preview Campaign →
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 4: Clean & Modern Glassmorphism Identity -->
+        <article class="gallery-item reveal delay-1 glass-card glass-card-interactive rounded-3xl overflow-hidden cursor-pointer flex flex-col"
+                 data-category="branding"
+                 data-title="Clean & Modern Glassmorphism — Brand Identity Posters"
+                 data-brand="Typography & Social"
+                 data-desc="Exploration of frosted translucent layers, luminous gradient borders, and minimal geometric typography crafted for modern tech and SaaS brand identities.">
+          <div class="poster-frame aspect-[4/3] p-5 flex flex-col justify-between relative"
+              style="background-image: url('img/glass.png'); background-size: cover;">
+            <div class="absolute right-5 top-8 w-24 h-24 rounded-2xl border border-white/30 bg-white/10 backdrop-blur-md rotate-12"></div>
+            <div class="absolute right-10 top-12 w-20 h-20 rounded-2xl border border-[#ff6d5a]/50 bg-[#9d4edd]/20 backdrop-blur-md -rotate-6"></div>
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-[#ffd4c7]">Identity</span>
+              <span class="text-[11px] font-semibold text-white/80">Poster Set</span>
+            </div>
+            <div class="relative z-10">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-white/80 font-semibold">Visual System</p>
+              <h4 class="font-display text-2xl font-bold text-white leading-tight mt-1">Modern Glass<br/>Identity</h4>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Clean & Modern Glassmorphism</h3>
+              <p class="text-xs text-[#b6b3c7] mt-1">Brand identity posters with luminous depth & contrast.</p>
+            </div>
+            <span class="text-[11px] font-semibold text-[#ff9687] inline-flex items-center gap-1 mt-2">
+              Preview Campaign →
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 5: Behance Campaign Showcase -->
+        <article class="gallery-item reveal delay-2 glass-card glass-card-interactive rounded-3xl overflow-hidden cursor-pointer flex flex-col"
+                 data-category="branding"
+                 data-title="Behance Campaign Showcases — Editorial Layout Series"
+                 data-brand="Typography & Social"
+                 data-desc="Long-form visual storytelling layouts curated for Behance portfolios, combining bold display typography, dark-mode contrast, and grid-based hierarchy.">
+          <div class="poster-frame aspect-[4/3] p-5 flex flex-col justify-between relative"
+               style="background-image: url('img/behance.jpg'); background-size: cover;">
+            <svg class="absolute right-4 top-5 w-24 h-24 opacity-20" viewBox="0 0 100 100" fill="none">
+              <rect x="10" y="14" width="36" height="32" rx="4" stroke="#fff" stroke-width="3"/>
+              <rect x="54" y="14" width="36" height="16" rx="4" fill="#fff"/>
+              <rect x="54" y="38" width="36" height="48" rx="4" stroke="#fff" stroke-width="3"/>
+              <rect x="10" y="54" width="36" height="32" rx="4" stroke="#ff6d5a" stroke-width="3"/>
+            </svg>
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-[#f3cbff]">Behance</span>
+              <span class="text-[11px] font-semibold text-white/80">Showcase</span>
+            </div>
+            <div class="relative z-10">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-[#ffd4c7] font-semibold">Editorial Grid</p>
+              <h4 class="font-display text-2xl font-bold text-white leading-tight mt-1">Campaign<br/>Showcases</h4>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Behance Campaign Showcases</h3>
+              <p class="text-xs text-[#b6b3c7] mt-1">Curated layout systems and dark-mode case studies.</p>
+            </div>
+            <span class="text-[11px] font-semibold text-[#ff9687] inline-flex items-center gap-1 mt-2">
+              Preview Campaign →
+            </span>
+          </div>
+        </article>
+
+        <!-- Card 6: HRWeb Payroll Awareness -->
+        <article class="gallery-item reveal delay-3 glass-card glass-card-interactive rounded-3xl overflow-hidden cursor-pointer flex flex-col"
+                 data-category="social"
+                 data-title="Zero-Error Payroll Season — Awareness Graphics"
+                 data-brand="HRWeb.ph"
+                 data-desc="Seasonal awareness graphics highlighting automated statutory deductions, PhilHealth updates, and rapid payroll generation for SMEs and growing teams.">
+          <div class="poster-frame aspect-[4/3] p-5 flex flex-col justify-between relative"
+               style="background-image: url('img/payroll.png'); background-size: cover;">
+            <svg class="absolute right-4 bottom-4 w-24 h-24 opacity-20" viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="34" stroke="#fff" stroke-width="3"/>
+              <path d="M35 50l10 10 22-22" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="flex items-center justify-between relative z-10">
+              <span class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur text-[10px] font-bold uppercase tracking-wider text-[#ffd4c7]">HRWeb.ph</span>
+              <span class="text-[11px] font-semibold text-white/80">Social Ads</span>
+            </div>
+            <div class="relative z-10">
+              <p class="text-[11px] uppercase tracking-[0.2em] text-white/80 font-semibold">Payroll Clarity</p>
+              <h4 class="font-display text-2xl font-bold text-white leading-tight mt-1">Zero-Error<br/>Payroll</h4>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-white">Zero-Error Payroll Awareness</h3>
+              <p class="text-xs text-[#b6b3c7] mt-1">Social creatives built for clarity and conversion.</p>
+            </div>
+            <span class="text-[11px] font-semibold text-[#ff9687] inline-flex items-center gap-1 mt-2">
+              Preview Campaign →
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 4: CONTACT
+         ===================================== -->
+    <section id="contact" class="scroll-mt-28">
+      <div class="reveal glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+        <!-- Subtle inner glow -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full opacity-25 blur-3xl"
+             style="background: linear-gradient(120deg, #ff6d5a, #ea4b71, #7b2cbf);"></div>
+
+        <div class="relative z-10 max-w-2xl mx-auto space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#ff9687]">Contact</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white">
+            Let’s build something <span class="gradient-text">smart & memorable</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#c7c4d9] leading-relaxed">
+            Whether you need a full-stack web application, an n8n AI workflow, or scroll-stopping marketing visuals, reach out directly via email.
+          </p>
+
+          <!-- Email Display Box -->
+          <div class="inline-flex flex-col sm:flex-row items-center gap-3 p-2.5 pl-5 rounded-2xl bg-black/40 border border-white/15 backdrop-blur-md">
+            <span id="emailText" class="font-display text-base sm:text-lg font-semibold text-white tracking-tight select-all">
+              leslie_reyes32@yahoo.com
+            </span>
+            <button id="copyEmailBtn" class="btn-glass px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
+              <svg class="w-4 h-4 text-[#ff8e7e]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Email
+            </button>
+          </div>
+
+          <div class="pt-2">
+            <a href="mailto:leslie_reyes32@yahoo.com" class="btn-gradient inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Send an Email
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-4">
+      <div class="glass-card rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#b6b3c7]">
+        <p>© 2026 Leslie Emmanuel A. Reyes. All rights reserved.</p>
+        <a href="https://github.com/Leslie-AI-Dev" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 text-[#e2dff0] hover:text-[#ff9b8f] transition-colors font-medium">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.33.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 015.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          GitHub: Leslie-AI-Dev
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Lightbox Modal for Marketing Art -->
+  <div id="lightbox" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="glass-card rounded-3xl max-w-xl w-full p-6 sm:p-7 relative space-y-5 border border-white/20">
+      <button id="closeLightbox" aria-label="Close Preview"
+              class="absolute top-4 right-4 btn-glass w-9 h-9 rounded-xl flex items-center justify-center text-white">
+        ✕
+      </button>
+      <div id="lightboxArtwork" class="rounded-2xl overflow-hidden border border-white/10"></div>
+      <div class="space-y-2">
+        <p id="lightboxBrand" class="text-xs font-semibold uppercase tracking-widest text-[#ff9687]"></p>
+        <h3 id="lightboxTitle" class="text-xl sm:text-2xl font-bold text-white"></h3>
+        <p id="lightboxDesc" class="text-sm text-[#c7c4d9] leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="fixed bottom-6 left-1/2 z-[80] px-5 py-2.5 rounded-full text-xs font-semibold text-white border border-white/20 shadow-2xl"
+       style="background: linear-gradient(115deg, rgba(255,109,90,0.92), rgba(234,75,113,0.92), rgba(123,44,191,0.92));">
+    Email copied to clipboard!
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    // 1. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // 2. Scroll Reveal Animations (per element via IntersectionObserver)
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 3. Active Navigation Highlight on Scroll
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-link");
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach(link => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    // 4. Marketing Art Category Filter Tabs
+    const filterTabs = document.querySelectorAll(".filter-tab");
+    const galleryItems = document.querySelectorAll(".gallery-item");
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        filterTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        const filter = tab.getAttribute("data-filter");
+
+        galleryItems.forEach(item => {
+          const category = item.getAttribute("data-category");
+          const shouldShow = filter === "all" || category === filter;
+          item.style.display = shouldShow ? "flex" : "none";
+          if (shouldShow) {
+            item.classList.add("is-visible");
+          }
+        });
+      });
+    });
+
+    // 5. Lightbox Preview Modal
+    const lightbox = document.getElementById("lightbox");
+    const closeLightbox = document.getElementById("closeLightbox");
+    const lightboxArtwork = document.getElementById("lightboxArtwork");
+    const lightboxBrand = document.getElementById("lightboxBrand");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxDesc = document.getElementById("lightboxDesc");
+
+    galleryItems.forEach(card => {
+      card.addEventListener("click", () => {
+        const posterClone = card.querySelector(".poster-frame").cloneNode(true);
+        posterClone.classList.remove("poster-frame");
+        lightboxArtwork.innerHTML = "";
+        lightboxArtwork.appendChild(posterClone);
+
+        lightboxBrand.textContent = card.getAttribute("data-brand");
+        lightboxTitle.textContent = card.getAttribute("data-title");
+        lightboxDesc.textContent = card.getAttribute("data-desc");
+
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+      });
+    });
+
+    function hideLightbox() {
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+    }
+
+    closeLightbox.addEventListener("click", hideLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) hideLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hideLightbox();
+    });
+
+    // 6. One-Click Copy Email with Toast Notification
+    const copyEmailBtn = document.getElementById("copyEmailBtn");
+    const emailText = document.getElementById("emailText").textContent.trim();
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    copyEmailBtn.addEventListener("click", () => {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = emailText;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // Fallback silent
+      }
+      document.body.removeChild(tempInput);
+
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    });
+
+    // 7. Portrait Photo Quick Preview Upload
+    const photoUploadInput = document.getElementById("photoUploadInput");
+    const profilePhoto = document.getElementById("profilePhoto");
+    if (photoUploadInput && profilePhoto) {
+      photoUploadInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          profilePhoto.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 8. Real-Time Automation ROI Savings Calculator
+    const employeesSlider = document.getElementById("employeesSlider");
+    const salarySlider = document.getElementById("salarySlider");
+    const percentSlider = document.getElementById("percentSlider");
+
+    const employeesValue = document.getElementById("employeesValue");
+    const salaryValue = document.getElementById("salaryValue");
+    const percentValue = document.getElementById("percentValue");
+    const formulaDisplay = document.getElementById("formulaDisplay");
+
+    const monthlySavingsEl = document.getElementById("monthlySavings");
+    const annualSavingsEl = document.getElementById("annualSavings");
+    const roiProgressBar = document.getElementById("roiProgressBar");
+    const barPercentLabel = document.getElementById("barPercentLabel");
+
+    function formatPHP(amount) {
+      return "₱" + Math.round(amount).toLocaleString("en-PH");
+    }
+
+    function updateROISliderTrack(slider) {
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const val = Number(slider.value);
+      const pct = ((val - min) / (max - min)) * 100;
+      slider.style.background = `linear-gradient(90deg, #ff6d5a 0%, #ea4b71 ${pct * 0.55}%, #9d4edd ${pct}%, rgba(255,255,255,0.12) ${pct}%)`;
+    }
+
+    function calculateROI() {
+      const employees = Number(employeesSlider.value);
+      const salary = Number(salarySlider.value);
+      const percent = Number(percentSlider.value);
+
+      const monthly = employees * salary * (percent / 100);
+      const annual = monthly * 12;
+
+      employeesValue.textContent = employees.toLocaleString("en-PH");
+      salaryValue.textContent = formatPHP(salary);
+      percentValue.textContent = `${percent}%`;
+      formulaDisplay.textContent = `${employees.toLocaleString("en-PH")} × ${formatPHP(salary)} × ${percent}%`;
+
+      monthlySavingsEl.textContent = formatPHP(monthly);
+      annualSavingsEl.textContent = formatPHP(annual);
+
+      roiProgressBar.style.width = `${percent}%`;
+      barPercentLabel.textContent = `${percent}%`;
+
+      updateROISliderTrack(employeesSlider);
+      updateROISliderTrack(salarySlider);
+      updateROISliderTrack(percentSlider);
+    }
+
+    [employeesSlider, salarySlider, percentSlider].forEach(slider => {
+      slider.addEventListener("input", calculateROI);
+    });
+
+    // Initialize default ROI calculation (15 employees, ₱15,000, 5%)
+    calculateROI();
+  </script>
+</body>
+</html>
